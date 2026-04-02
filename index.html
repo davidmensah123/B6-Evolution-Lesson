@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolution & Natural Selection - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+
+        .moth-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .moth {
+            width: 80px;
+            height: 50px;
+            transition: opacity 0.5s ease;
+            cursor: pointer;
+        }
+
+        .bg-light-tree { background: #e5e7eb; border: 4px solid #d1d5db; }
+        .bg-dark-tree { background: #1f2937; border: 4px solid #111827; }
+    </style>
+</head>
+<body class="gradient-bg text-slate-800">
+
+    <!-- Header Section -->
+    <header class="bg-indigo-700 text-white py-12 px-6 text-center shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">EVOLUTION</h1>
+        <p class="text-indigo-100 text-lg">Understanding the process of Natural Selection</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky-nav border-b border-slate-200 py-4 px-6 flex justify-center gap-4 md:gap-8 text-sm md:text-base font-semibold overflow-x-auto whitespace-nowrap">
+        <a href="#objectives" class="text-indigo-600 hover:text-indigo-800">Objectives</a>
+        <a href="#what-is-it" class="text-indigo-600 hover:text-indigo-800">Theory</a>
+        <a href="#moths" class="text-indigo-600 hover:text-indigo-800">Peppered Moths</a>
+        <a href="#stages" class="text-indigo-600 hover:text-indigo-800">The Process</a>
+        <a href="#progress" class="text-indigo-600 hover:text-indigo-800">Progress Check</a>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- Learning Objectives & Keywords -->
+        <section id="objectives" class="grid md:grid-cols-2 gap-8">
+            <div class="card p-8 rounded-2xl border-l-8 border-indigo-500">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Learning Objectives
+                </h2>
+                <ul class="space-y-3 text-slate-600">
+                    <li class="flex items-start gap-2"><span>•</span> To describe the theory of evolution.</li>
+                    <li class="flex items-start gap-2"><span>•</span> To describe evolution by natural selection.</li>
+                </ul>
+            </div>
+            <div class="card p-8 rounded-2xl border-l-8 border-teal-500">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                    Keywords
+                </h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm font-medium">Evolution</span>
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm font-medium">Natural Selection</span>
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm font-medium">Survival of the Fittest</span>
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm font-medium">Random</span>
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm font-medium">Mutation</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- What is Evolution? -->
+        <section id="what-is-it" class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4">What is Evolution?</h2>
+                <p class="text-lg text-slate-600 italic leading-relaxed">
+                    "Evolution is the change in characteristics of a population over time through the process of natural selection which may result in the formation of new species."
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center shrink-0">
+                            <span class="font-bold text-indigo-600 text-xl">1</span>
+                        </div>
+                        <p class="text-slate-700 pt-2">The theory of evolution proposes that all species of living organisms evolved from <strong>simple life</strong> over billions of years ago.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center shrink-0">
+                            <span class="font-bold text-indigo-600 text-xl">2</span>
+                        </div>
+                        <p class="text-slate-700 pt-2">Evolution is <strong>driven by mutation</strong>. The process may result in the formation of new species.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center shrink-0">
+                            <span class="font-bold text-indigo-600 text-xl">3</span>
+                        </div>
+                        <p class="text-slate-700 pt-2">If the population of species become so different in <strong>phenotype</strong>, they can no longer interbreed to produce fertile offspring.</p>
+                    </div>
+                </div>
+                <div class="card p-4 rounded-xl shadow-inner bg-white flex flex-col items-center">
+                    <!-- Improved SVG Vector Illustration of Evolution -->
+                    <svg viewBox="0 0 600 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="evoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#94a3b8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#334155;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Ground line -->
+                        <rect x="20" y="210" width="560" height="2" fill="#e2e8f0" />
+                        
+                        <!-- Figure 1: Early Ancestor -->
+                        <g transform="translate(50, 150)">
+                            <path d="M0,60 Q5,45 15,45 Q20,45 25,55 Q30,65 25,75 M15,45 Q10,35 15,25 Q20,15 30,25 Q40,35 30,50 L40,75" fill="none" stroke="url(#evoGradient)" stroke-width="12" stroke-linecap="round"/>
+                            <circle cx="22" cy="15" r="10" fill="url(#evoGradient)" />
+                            <text x="20" y="85" text-anchor="middle" font-size="10" fill="#64748b" font-weight="bold">Ancestors</text>
+                        </g>
+
+                        <!-- Figure 2: Australopithecus -->
+                        <g transform="translate(160, 130)">
+                            <path d="M0,80 L5,55 Q10,35 20,40 Q30,45 25,65 Q20,85 30,105 L35,105" fill="none" stroke="url(#evoGradient)" stroke-width="13" stroke-linecap="round"/>
+                            <circle cx="20" cy="25" r="11" fill="url(#evoGradient)" />
+                            <text x="20" y="110" text-anchor="middle" font-size="10" fill="#64748b" font-weight="bold">Australopithecus</text>
+                        </g>
+
+                        <!-- Figure 3: Homo Erectus -->
+                        <g transform="translate(280, 100)">
+                            <path d="M5,110 L5,80 Q5,50 15,50 Q25,50 25,75 Q25,100 25,135" fill="none" stroke="url(#evoGradient)" stroke-width="14" stroke-linecap="round"/>
+                            <circle cx="15" cy="30" r="12" fill="url(#evoGradient)" />
+                            <text x="15" y="145" text-anchor="middle" font-size="10" fill="#64748b" font-weight="bold">Homo Erectus</text>
+                        </g>
+
+                        <!-- Figure 4: Neanderthal -->
+                        <g transform="translate(400, 75)">
+                            <path d="M5,135 L5,100 Q5,65 20,65 Q35,65 30,100 Q25,135 25,160" fill="none" stroke="url(#evoGradient)" stroke-width="16" stroke-linecap="round"/>
+                            <circle cx="20" cy="40" r="13" fill="url(#evoGradient)" />
+                            <text x="20" y="175" text-anchor="middle" font-size="10" fill="#64748b" font-weight="bold">Neanderthal</text>
+                        </g>
+
+                        <!-- Figure 5: Modern Human -->
+                        <g transform="translate(520, 45)">
+                            <path d="M5,165 L5,120 Q5,85 20,85 Q35,85 35,125 L35,205" fill="none" stroke="url(#evoGradient)" stroke-width="15" stroke-linecap="round"/>
+                            <circle cx="20" cy="55" r="15" fill="url(#evoGradient)" />
+                            <line x1="35" y1="110" x2="60" y2="20" stroke="#475569" stroke-width="3" stroke-linecap="round" /> <!-- Spear -->
+                            <text x="20" y="215" text-anchor="middle" font-size="10" fill="#64748b" font-weight="bold">Homo Sapiens</text>
+                        </g>
+                    </svg>
+                    <p class="text-xs text-slate-400 mt-2">The "March of Progress" - Hominid Evolutionary Silhouette</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Peppered Moth Interactive -->
+        <section id="moths" class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4">Evolution by Natural Selection: The Peppered Moth</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Toggle the environment to see how camouflage affects survival during the Industrial Revolution.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+                <div class="w-full max-w-md space-y-4">
+                    <button onclick="setEnvironment('light')" id="btn-light" class="w-full py-4 rounded-xl bg-slate-200 border-2 border-indigo-500 font-bold">Unpolluted Countryside (Light Trees)</button>
+                    <button onclick="setEnvironment('dark')" id="btn-dark" class="w-full py-4 rounded-xl bg-slate-800 text-white font-bold">Industrial England (Sooty Trees)</button>
+                </div>
+
+                <div id="moth-env" class="moth-container bg-light-tree">
+                    <!-- SVG Moth (Light) -->
+                    <div id="moth-light" class="moth" title="Light Peppered Moth">
+                        <svg viewBox="0 0 100 60"><path d="M10 30 Q50 0 90 30 Q50 60 10 30" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/><path d="M50 10 L50 50" stroke="#94a3b8"/></svg>
+                    </div>
+                    <!-- SVG Moth (Dark) -->
+                    <div id="moth-dark" class="moth" title="Dark Peppered Moth">
+                        <svg viewBox="0 0 100 60"><path d="M10 30 Q50 0 90 30 Q50 60 10 30" fill="#1e293b" stroke="#000" stroke-width="1"/><path d="M50 10 L50 50" stroke="#000"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-8 rounded-2xl bg-white shadow-sm">
+                <p id="moth-explanation" class="text-slate-700 leading-relaxed">
+                    During the industrial revolution in England the dark peppered moth had selective advantage over the light peppered moth in the polluted countryside. This happened because the dark peppered moths could easily camouflage their surrounding and so were not easily spotted and eaten by birds as compared to the light peppered moths.
+                </p>
+                <p class="mt-4 text-slate-700 leading-relaxed">
+                    The light peppered moths died out and the number of dark peppered moth increased as they reproduced and passed on their genes. This is an example of natural selection.
+                </p>
+            </div>
+        </section>
+
+        <!-- Process Stages -->
+        <section id="stages" class="space-y-12">
+            <h2 class="text-3xl font-bold text-center">Process of Evolution by Natural Selection</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto">Evolution by natural selection takes place through different stages:</p>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="card p-6 rounded-xl flex flex-col items-center text-center border-t-4 border-amber-400">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center mb-4 font-bold">1</div>
+                    <h3 class="font-bold mb-2">Random Mutation</h3>
+                    <p class="text-sm text-slate-600">When conditions in an ecosystem change random mutation takes place which cause some organisms to develop desirable genes.</p>
+                </div>
+                <div class="card p-6 rounded-xl flex flex-col items-center text-center border-t-4 border-rose-400">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center mb-4 font-bold">2</div>
+                    <h3 class="font-bold mb-2">Survival of the Fittest</h3>
+                    <p class="text-sm text-slate-600">The organisms with poor genes die out and those with desirable genes survive. This is known as survival of the fittest.</p>
+                </div>
+                <div class="card p-6 rounded-xl flex flex-col items-center text-center border-t-4 border-emerald-400">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-4 font-bold">3</div>
+                    <h3 class="font-bold mb-2">Reproduction</h3>
+                    <p class="text-sm text-slate-600">The organisms with desirable genes reproduce and pass on their genes to their offspring.</p>
+                </div>
+                <div class="card p-6 rounded-xl flex flex-col items-center text-center border-t-4 border-blue-400">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4 font-bold">4</div>
+                    <h3 class="font-bold mb-2">Formation of Species</h3>
+                    <p class="text-sm text-slate-600">This is repeated over many generations resulting in the formation of new species.</p>
+                </div>
+            </div>
+            
+            <!-- Peacock Example -->
+            <div class="flex flex-col md:flex-row gap-8 bg-indigo-50 p-8 rounded-3xl items-center">
+                <div class="md:w-1/2 space-y-4">
+                    <h3 class="text-2xl font-bold text-indigo-900">Peacock Evidence</h3>
+                    <p class="text-indigo-800">Evidence of natural selection is also seen in peacocks where the females are attracted to males with colourful tails.</p>
+                    <p class="text-indigo-800 italic">"Over time the tails of the males have evolved to have colourful tail."</p>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative w-48 h-48 bg-white rounded-full flex items-center justify-center shadow-lg border-4 border-indigo-200">
+                         <!-- Simplified Peacock SVG -->
+                         <svg viewBox="0 0 100 100" class="w-40 h-40">
+                            <path d="M50 70 L30 20 M50 70 L40 10 M50 70 L50 5 M50 70 L60 10 M50 70 L70 20" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="30" cy="20" r="5" fill="#3b82f6"/>
+                            <circle cx="40" cy="10" r="5" fill="#3b82f6"/>
+                            <circle cx="50" cy="5" r="5" fill="#3b82f6"/>
+                            <circle cx="60" cy="10" r="5" fill="#3b82f6"/>
+                            <circle cx="70" cy="20" r="5" fill="#3b82f6"/>
+                            <circle cx="50" cy="70" r="15" fill="#1e3a8a"/> <!-- body -->
+                         </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check -->
+        <section id="progress" class="space-y-8 pb-20">
+            <h2 class="text-3xl font-bold text-center">Progress Check</h2>
+            
+            <!-- Fundamental Concepts Tasks -->
+            <div class="card p-8 rounded-2xl bg-white border-l-8 border-indigo-600 mb-8">
+                <h3 class="text-xl font-bold mb-6 text-indigo-900">Fundamental Concepts</h3>
+                
+                <div class="space-y-8">
+                    <!-- Q1 -->
+                    <div>
+                        <label class="block mb-2 font-bold text-slate-700">1. Describe the theory of evolution.</label>
+                        <textarea id="q1-input" class="w-full h-24 p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm" placeholder="Your answer..."></textarea>
+                        <button onclick="checkQuestion('q1')" class="mt-2 text-indigo-600 font-semibold text-sm hover:underline">Mark Answer</button>
+                        <div id="q1-feedback" class="hidden mt-3 p-4 bg-slate-50 rounded-lg text-sm border border-slate-200"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div>
+                        <label class="block mb-2 font-bold text-slate-700">2. What is a species?</label>
+                        <textarea id="q2-input" class="w-full h-24 p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm" placeholder="Your answer..."></textarea>
+                        <button onclick="checkQuestion('q2')" class="mt-2 text-indigo-600 font-semibold text-sm hover:underline">Mark Answer</button>
+                        <div id="q2-feedback" class="hidden mt-3 p-4 bg-slate-50 rounded-lg text-sm border border-slate-200"></div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div>
+                        <label class="block mb-2 font-bold text-slate-700">3. What is survival of the fittest?</label>
+                        <textarea id="q3-input" class="w-full h-24 p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm" placeholder="Your answer..."></textarea>
+                        <button onclick="checkQuestion('q3')" class="mt-2 text-indigo-600 font-semibold text-sm hover:underline">Mark Answer</button>
+                        <div id="q3-feedback" class="hidden mt-3 p-4 bg-slate-50 rounded-lg text-sm border border-slate-200"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snake Case Study -->
+            <div class="card p-8 rounded-2xl bg-white border-l-8 border-amber-600">
+                <h3 class="text-xl font-bold mb-6 text-amber-900">Case Study: Cane Toads & Snakes</h3>
+                <div class="mb-6">
+                    <p class="text-slate-700 font-medium bg-amber-50 p-4 rounded-lg border border-amber-200">
+                        <strong>Context:</strong> Cane toads are invasive species which were introduced into Australia in 1935. They produce toxins which kills snakes that eat them, however longer snakes are less affected by the toxins. Investigation by scientists revealed that red-bellied snakes had become 3-5% longer in the 70 years since cane toads were introduced into the area.
+                    </p>
+                </div>
+                
+                <label class="block mb-4 font-bold text-slate-800">Explain the change in the length of the red-bellied snake (6 Marks):</label>
+                <textarea id="snake-response" class="w-full h-40 p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Type your explanation here using terms like selection pressure, mutation, and survival..."></textarea>
+                
+                <button onclick="checkSnakeAnswer()" class="mt-4 px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Check My Answer</button>
+
+                <div id="snake-feedback" class="hidden mt-6 p-6 bg-slate-50 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-indigo-700 mb-2">Model Answer Points:</h4>
+                    <ul class="list-disc ml-5 space-y-2 text-slate-600 text-sm">
+                        <li><strong>Variation:</strong> There was existing variation in snake length due to mutation.</li>
+                        <li><strong>Selection Pressure:</strong> The poisonous cane toads acted as a selection pressure.</li>
+                        <li><strong>Survival:</strong> Longer snakes were less affected by toxins and survived.</li>
+                        <li><strong>Death:</strong> Shorter snakes died before they could reproduce.</li>
+                        <li><strong>Reproduction:</strong> Survivors reproduced and passed on genes for length.</li>
+                        <li><strong>Generations:</strong> This process repeated over 70 years (many generations).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 text-center">
+        <p>© 2023 - Interactive Science Series</p>
+    </footer>
+
+    <script>
+        // moth Interaction
+        function setEnvironment(type) {
+            const container = document.getElementById('moth-env');
+            const lightMoth = document.getElementById('moth-light');
+            const darkMoth = document.getElementById('moth-dark');
+            const explanation = document.getElementById('moth-explanation');
+            const btnLight = document.getElementById('btn-light');
+            const btnDark = document.getElementById('btn-dark');
+
+            if (type === 'light') {
+                container.className = 'moth-container bg-light-tree';
+                lightMoth.style.opacity = '0.3'; // Hard to see
+                darkMoth.style.opacity = '1.0';  // Easy to see
+                explanation.innerText = "In the unpolluted countryside, light peppered moths were well camouflaged against lichen-covered trees. Birds found it harder to spot them compared to the dark moths, which were easily eaten.";
+                btnLight.className = "w-full py-4 rounded-xl bg-slate-200 border-2 border-indigo-500 font-bold";
+                btnDark.className = "w-full py-4 rounded-xl bg-slate-800 text-white font-normal";
+            } else {
+                container.className = 'moth-container bg-dark-tree';
+                lightMoth.style.opacity = '1.0'; // Easy to see
+                darkMoth.style.opacity = '0.3';  // Hard to see
+                explanation.innerText = "During the industrial revolution in England the dark peppered moth had selective advantage over the light peppered moth in the polluted countryside. The dark peppered moths could easily camouflage and so were not easily spotted and eaten by birds as compared to the light peppered moths.";
+                btnLight.className = "w-full py-4 rounded-xl bg-slate-200 font-normal";
+                btnDark.className = "w-full py-4 rounded-xl bg-slate-800 text-white border-2 border-indigo-500 font-bold";
+            }
+        }
+
+        // Automatic Marking for fundamental questions
+        function checkQuestion(id) {
+            const input = document.getElementById(id + '-input').value.toLowerCase();
+            const feedback = document.getElementById(id + '-feedback');
+            feedback.classList.remove('hidden');
+            
+            let points = [];
+            let score = 0;
+            let modelAnswer = "";
+
+            if (id === 'q1') {
+                const keywords = ['simple', 'billion', 'change', 'natural selection', 'years'];
+                keywords.forEach(k => { if(input.includes(k)) score++; });
+                modelAnswer = "The theory proposes that all species of living organisms evolved from simple life forms over billions of years ago through the process of natural selection.";
+                points = ["Simple life origins", "Billions of years", "Natural selection mechanism"];
+            } else if (id === 'q2') {
+                const keywords = ['interbreed', 'fertile', 'offspring', 'same'];
+                keywords.forEach(k => { if(input.includes(k)) score++; });
+                modelAnswer = "A group of organisms that can interbreed to produce fertile offspring.";
+                points = ["Interbreeding capability", "Producing fertile offspring"];
+            } else if (id === 'q3') {
+                const keywords = ['desirable', 'gene', 'survive', 'die out', 'poor'];
+                keywords.forEach(k => { if(input.includes(k)) score++; });
+                modelAnswer = "The process where organisms with desirable genes survive and reproduce, while those with poor genes die out.";
+                points = ["Desirable genes", "Survival", "Reproduction of survivors"];
+            }
+
+            const status = score >= (points.length) ? "✅ Excellent!" : (score > 0 ? "⚠️ Partially correct." : "❌ Try to use more keywords.");
+            feedback.innerHTML = `
+                <p class="font-bold mb-1 text-slate-800">${status}</p>
+                <p class="mb-2 italic"><strong>Model Answer:</strong> ${modelAnswer}</p>
+                <p class="font-bold text-xs text-indigo-600">Key Points covered: ${score}/${points.length}</p>
+            `;
+        }
+
+        // Snake feedback
+        function checkSnakeAnswer() {
+            document.getElementById('snake-feedback').classList.remove('hidden');
+            window.scrollBy({ top: 200, behavior: 'smooth' });
+        }
+
+        window.onload = () => {
+            setEnvironment('light');
+        };
+    </script>
+</body>
+</html>
